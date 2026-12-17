@@ -1085,6 +1085,127 @@
         background: rgba(249, 115, 22, 0.14);
         border: 1px solid rgba(249, 115, 22, 0.4);
       }
+
+/* MEJORAS VISUALES DEL DASHBOARD */
+body{background:radial-gradient(ellipse at 50% -10%,#132743,#060d18 55%)}
+header{flex-wrap:wrap;gap:18px;border-bottom:1px solid #263b56}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap}
+.main-nav a{color:#cbd5e1;text-decoration:none;background:#15243a;border:1px solid #2a3d58;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:700}
+.main-nav a.active,.main-nav a:hover{background:#20457c;color:white}
+.header-right{margin-left:auto}
+.card,.panel{border:1px solid #273951;background:linear-gradient(135deg,#122039,#101827)}
+.card{border-radius:14px}.card .num{font-size:38px}
+.dashboard-title{margin:0 0 17px}.dashboard-title h2{font-size:22px}.dashboard-title p{font-size:13px;color:#94a3b8;margin-top:5px}
+.status-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:22px}
+.status-tile{background:#111e31;border:1px solid #26374e;border-radius:14px;padding:17px}
+.status-tile h3{font-size:13px;margin-bottom:9px}.status-tile strong{font-size:16px}.status-tile p{font-size:12px;color:#94a3b8;margin-top:8px}
+.status-bar{display:flex;height:12px;background:#334155;border-radius:99px;overflow:hidden;margin:13px 0}.status-bar div{height:100%}
+.scan-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:18px}
+.scan-controls{background:#0b1527;border:1px solid #26374e;padding:17px;border-radius:13px}
+.scan-controls h3{margin-bottom:13px;font-size:16px}.scan-controls .buttons{display:grid;grid-template-columns:1fr 1fr}
+.scan-controls button{padding:12px 7px;font-size:12px}
+.btn-amber{background:#a16207}.btn-danger{background:#b91c1c}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+#scanMeta{font-size:13px;color:#a9bbd0;line-height:1.9;margin-bottom:12px}
+.analitica-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.analitica-kpi{background:#0b1527;border:1px solid #26374e;border-radius:12px;padding:15px}
+.analitica-kpi small{display:block;color:#94a3b8;font-size:12px;margin-bottom:8px}.analitica-kpi strong{font-size:26px}
+.analitica-nota{color:#94a3b8;font-size:12px;line-height:1.6;margin:10px 0 14px}
+.analitica-table-wrap{overflow:auto}.analitica-table{min-width:540px}.analitica-table th,.analitica-table td{text-align:left}
+@media(max-width:1050px){.status-strip{grid-template-columns:1fr 1fr}.status-strip .status-tile:first-child{grid-column:1/-1}.scan-layout{grid-template-columns:1fr}.analitica-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.status-strip{grid-template-columns:1fr}.status-strip .status-tile:first-child{grid-column:auto}.main-nav{width:100%}.main-nav a{flex:1;text-align:center}.header-right{margin-left:0;text-align:left;width:100%}.usuario-sesion{justify-content:flex-start}.container{padding:13px}}
+
+
+/* DISTRIBUCIÓN FINAL TIPO CENTRO DE MONITOREO */
+header {padding:15px 25px}
+.brand h1 {font-size:19px}
+.container {max-width:1900px;padding:20px}
+.cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card {min-height:133px;box-shadow:0 9px 22px rgba(0,0,0,.16);border-color:#263b56}
+.card .title {font-size:14px;font-weight:750}
+.card .num {font-size:39px}
+.scan-layout {grid-template-columns:minmax(0,1.45fr) minmax(250px,.78fr) minmax(300px,1.04fr);gap:12px;align-items:stretch}
+#panelEscaneo {padding:16px}
+#panelEscaneo textarea {height:175px}
+#panelEscaneo .buttons {gap:8px}
+#panelEscaneo .buttons button,#panelEscaneo .buttons a {font-size:12px;padding:11px 12px}
+.dashboard-map {min-width:0;border:1px solid #26374e;border-radius:13px;background:#0b1527;padding:12px;display:flex;flex-direction:column;gap:10px}
+.map-header {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.map-header h3 {font-size:15px}
+.map-header a,.dashboard-bottom-head a {color:#bfdbfe;text-decoration:none;border:1px solid #315078;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700}
+.dashboard-map iframe {display:block;width:100%;height:335px;min-height:240px;border:1px solid #25374e;border-radius:10px;background:#0d182b}
+.dashboard-map p,.dashboard-bottom-card p {font-size:12px;color:#92a8c1;line-height:1.5}
+.dashboard-bottom {display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:22px}
+.dashboard-bottom-card {background:linear-gradient(135deg,#111e31,#0d1728);border:1px solid #26374e;border-radius:15px;padding:15px;min-width:0}
+.dashboard-bottom-head {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.dashboard-bottom-head h3 {font-size:16px}
+.bottom-table-scroll {overflow-x:auto;margin-top:12px;max-height:280px;overflow-y:auto}
+.bottom-table {min-width:550px}
+.bottom-table th {font-size:11px;text-align:left;position:sticky;top:0;z-index:1;padding:10px;background:#1b2b42}
+.bottom-table td {text-align:left;font-size:12px;padding:9px}
+.bottom-table tr:nth-child(even){background:#122039}
+.historial-heading {font-size:20px;margin-bottom:20px}
+@media(max-width:1300px){.scan-layout{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)}.dashboard-map{grid-column:1/-1}.dashboard-map iframe{height:340px}}
+@media(max-width:900px){.scan-layout{grid-template-columns:1fr}.dashboard-map{grid-column:auto}.dashboard-bottom{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.card .num{font-size:32px}.dashboard-map iframe{height:300px}}
+
+
+/* V3 — APROXIMACIÓN FIEL AL MOCKUP ORIGINAL */
+:root{--dash-border:#1c304a;--dash-panel:#0e1b2e;--dash-inner:#0a1526;--dash-muted:#9bb0ca}
+body{background:#061120;color:#edf4ff;font-family:Segoe UI,Inter,Arial,sans-serif}
+header{background:linear-gradient(95deg,#08182c,#091426);border-bottom:1px solid #203655;box-shadow:0 4px 24px #0004;display:grid;grid-template-columns:minmax(270px,1.1fr) minmax(380px,1.5fr) minmax(220px,.8fr) minmax(195px,.55fr);align-items:center;gap:15px;padding:12px 24px}
+.brand{min-width:0}.brand img{height:51px;object-fit:contain}.brand h1{font-size:17px;letter-spacing:.35px;white-space:nowrap}.brand p{font-size:12px;color:#9ab9e2}
+.main-nav{flex-wrap:nowrap;justify-content:center;gap:7px}.main-nav a{background:linear-gradient(#102039,#0c182b);border:1px solid #1b3250;border-radius:10px;padding:15px 12px;text-align:center;white-space:nowrap;flex:1;font-size:12px;box-shadow:inset 0 1px #ffffff07}.main-nav a.active{background:linear-gradient(135deg,#1b3b70,#122747);border-color:#2b63c5;box-shadow:inset 0 -3px #3386ff}
+.header-right{display:contents}.header-right>#hora{grid-column:3;grid-row:1;color:#22d778;font-size:23px;text-align:center;white-space:nowrap}.header-right>#ultimoEscaneo{grid-column:3;grid-row:1;align-self:end;text-align:center;font-size:10px;margin-top:40px;color:#91a9c6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.usuario-sesion{grid-column:4;grid-row:1;display:flex;justify-content:center;flex-wrap:wrap;margin:0;gap:5px;padding:10px 8px;border:1px solid #213a58;border-radius:11px;background:#101e33}.usuario-nombre{font-size:12px}.btn-logout{padding:4px 9px;font-size:10px}.panel-conectados{grid-column:4;grid-row:2;margin:0;padding:8px 12px;min-width:0;border-color:#1e3550}.conectados-lista{max-height:85px;overflow:auto;font-size:11px}.conectados-titulo{font-size:11px}
+.container{max-width:1920px;padding:16px 18px}.dashboard-title{margin:0 0 13px}.dashboard-title h2{font-size:18px;display:flex;align-items:center;gap:12px}.dashboard-title p{font-size:12px}.live-tag{font-size:10px;font-weight:800;letter-spacing:.5px;border:1px solid #166e4c;color:#32dd84;background:#0a2b22;border-radius:99px;padding:6px 10px}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:13px}.card{min-height:134px;padding:16px 18px;background:linear-gradient(130deg,#11223a,#0c182a);border:1px solid var(--dash-border);border-radius:13px;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between}.kpi-top{display:flex;align-items:center;gap:13px}.kpi-icon{height:48px;width:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:12px;font-size:25px;font-weight:900}.kpi-icon-0{background:#073e31;color:#30e28a}.kpi-icon-1{background:#472332;color:#ff5b69}.kpi-icon-2{background:#22364f;color:#e2edfc}.kpi-icon-3{background:#453617;color:#ffb400}.kpi-copy{min-width:0}.card .title{font-size:13px;font-weight:800;color:#e0eaf9;margin:0}.kpi-subtitle{display:block;font-size:10px;color:#8da4c1;margin-top:5px}.kpi-bottom{display:flex;align-items:end;justify-content:space-between;gap:8px;padding-left:60px}.card .num{font-size:37px;line-height:1.15}.kpi-percent{font-size:11px;color:#a6b9d2;text-align:right;padding-bottom:5px}
+.status-strip{grid-template-columns:minmax(0,2.4fr) minmax(180px,.85fr) minmax(180px,.85fr);gap:12px;margin-bottom:13px}.status-tile{padding:17px 19px;background:linear-gradient(140deg,#0e1d31,#0b1728);border:1px solid var(--dash-border);min-height:110px}.status-tile h3{font-size:13px;font-weight:800}.status-tile strong{font-size:14px}.status-tile:first-child strong{font-size:12px;color:#a9c2df;font-weight:600}.status-bar{height:19px;margin:10px 0;border-radius:6px;background:#233750}.status-tile p{font-size:11px;margin-top:5px}
+#panelEscaneo{padding:0;border:0;background:none;box-shadow:none;margin-bottom:12px}.scan-layout{grid-template-columns:minmax(0,1.6fr) minmax(270px,.72fr) minmax(315px,1.16fr);gap:12px}.scan-primary,.scan-controls,.dashboard-map{border:1px solid var(--dash-border);background:linear-gradient(150deg,#101f34,#0b1729);border-radius:13px;padding:16px;min-width:0;box-shadow:none}.panel-heading{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;margin-bottom:12px}.panel-heading-icon{display:inline-grid;place-items:center;width:34px;height:34px;background:#203753;color:#d5e7ff;border-radius:10px;font-size:19px}.scan-caption{font-size:12px;color:#9cb2ce;margin:0 0 12px}.scan-primary textarea{height:168px!important;border:1px solid #28415f;background:#081525;border-radius:9px;padding:14px;font-family:Consolas,monospace;font-size:12px;line-height:1.6}.scan-primary .buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.scan-primary .buttons button,.scan-primary .buttons a{padding:11px 8px!important;font-size:11px!important;text-align:center;border-radius:8px}.scan-primary .buttons a[href='/historial-acciones'],.scan-primary .buttons a[href='/usuarios.html']{display:none}.scan-controls{display:flex;flex-direction:column;min-height:320px}.scan-controls .progress{height:13px;background:#203550}.scan-controls #bar{background:linear-gradient(90deg,#2d82f8,#2ad38c)}.scan-controls .rowinfo{font-size:14px;color:#d8e6f7}.scan-controls #estado{font-size:12px;font-weight:600;margin-top:15px;color:#b6d6ff}.scan-controls #scanMeta{background:#0a172a;border:1px solid #1e3450;border-radius:9px;padding:12px;font-size:12px;line-height:1.8;min-height:80px}.scan-controls .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.scan-controls .buttons button{padding:12px 7px;border-radius:8px;font-size:11px}.dashboard-map{gap:9px}.map-header{margin-bottom:2px;flex-wrap:nowrap}.map-header h3{margin:0;white-space:nowrap}.map-header a{font-size:10px;padding:8px;white-space:nowrap}.dashboard-map iframe{height:304px;min-height:304px;flex:1;border:1px solid #2b4663}.dashboard-map p{font-size:10px}
+.dashboard-bottom{gap:12px;margin-bottom:15px}.dashboard-bottom-card{border:1px solid var(--dash-border);background:linear-gradient(135deg,#0f1d32,#0b1729);border-radius:13px;padding:13px 15px}.dashboard-bottom-head h3{font-size:14px}.dashboard-bottom-head a{font-size:10px;padding:7px 9px}.dashboard-bottom-card p{font-size:11px}.bottom-table-scroll{max-height:258px}.bottom-table th{font-size:10px;padding:10px 9px;background:#192c44;color:#9cb4d0}.bottom-table td{font-size:11px;padding:10px 9px;border-bottom:1px solid #1e3450}.bottom-table tr:hover{background:#183052}
+#historialCompleto{border-color:#203651}.historial-heading{font-size:18px}
+@media(max-width:1450px){header{grid-template-columns:1fr 1.4fr 200px}.usuario-sesion{grid-column:3;grid-row:2}.panel-conectados{grid-column:2;grid-row:2}.header-right>#hora,.header-right>#ultimoEscaneo{grid-column:3}.scan-layout{grid-template-columns:minmax(0,1.45fr) minmax(255px,.8fr)}.dashboard-map{grid-column:1/-1}.dashboard-map iframe{height:320px;min-height:320px}}
+@media(max-width:1000px){header{display:flex;flex-wrap:wrap}.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:0}.header-right>#hora,.header-right>#ultimoEscaneo{margin:0}.panel-conectados{max-width:250px}.main-nav{order:3;width:100%}.status-strip{grid-template-columns:1fr 1fr}.status-strip .status-tile:first-child{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.scan-layout{grid-template-columns:1fr}.dashboard-map{grid-column:auto}.dashboard-bottom{grid-template-columns:1fr}.scan-primary .buttons{grid-template-columns:1fr 1fr}.status-strip{grid-template-columns:1fr}.status-strip .status-tile:first-child{grid-column:auto}.main-nav{overflow-x:auto}.main-nav a{flex:0 0 auto}.kpi-bottom{padding-left:0}.card{padding:13px}.kpi-icon{width:38px;height:38px;flex-basis:38px;font-size:20px}.kpi-top{gap:8px}.card .num{font-size:30px}.kpi-percent{font-size:10px}}
+
+
+/* V4 — COMPOSICIÓN BASADA EN LA REFERENCIA ORIGINAL */
+header{display:flex!important;flex-wrap:nowrap!important;gap:clamp(12px,1.3vw,22px);padding:12px 20px;min-height:81px;align-items:center}
+.brand{flex:0 1 360px;min-width:210px;overflow:hidden;gap:12px}
+.brand img{height:49px;max-width:78px;object-fit:contain;flex-shrink:0}
+.brand>div{min-width:0}.brand h1{font-size:16px;white-space:normal;line-height:1.15;overflow-wrap:normal}.brand p{font-size:11px;line-height:1.3}
+.main-nav{flex:1 1 490px;min-width:390px;display:flex;gap:8px;order:0}
+.main-nav a{padding:14px 10px;white-space:nowrap;font-size:12px}
+.header-right{display:flex!important;flex:0 0 auto;align-items:center;gap:13px;margin-left:auto;text-align:right}
+.header-right>#hora{font-size:23px;text-align:right;margin:0;white-space:nowrap}
+.header-right>#ultimoEscaneo{font-size:10px;text-align:right;margin:0;max-width:180px;white-space:normal;line-height:1.3}
+.usuario-sesion{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;padding:10px 13px;min-width:138px;margin:0;align-items:center;justify-content:center}
+.usuario-nombre{white-space:nowrap}.btn-logout{font-size:10px}
+.container{padding:15px 17px;max-width:1920px}
+.dashboard-title{margin-bottom:12px}.dashboard-title h2{font-size:16px}.dashboard-title p{font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(180px,.7fr);gap:12px;margin-bottom:13px;align-items:stretch}
+.cards .card{min-height:132px;padding:15px;overflow:hidden}
+.cards .panel-conectados{grid-column:5;grid-row:auto;min-width:0;margin:0;padding:14px 12px;background:linear-gradient(130deg,#11223a,#0c182a);border:1px solid var(--dash-border);border-radius:13px;display:flex;flex-direction:column}
+.cards .conectados-titulo{font-size:11px;border-bottom:1px solid #263a52;padding-bottom:9px}
+.cards #cantidadConectados{font-size:15px}.cards .conectados-lista{max-height:100px;overflow-y:auto;margin-top:9px;font-size:12px;line-height:2.1;color:#cbd8ea}
+.kpi-top{gap:10px}.kpi-icon{height:52px;width:52px;flex-basis:52px}.kpi-bottom{padding-left:62px;align-items:center}.card .num{font-size:38px}.kpi-subtitle{display:none}
+.kpi-trend{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:83px;gap:2px}.sparkline{width:84px;height:30px;overflow:visible}.kpi-percent{font-size:10px;text-align:right}.kpi-delta{font-size:10px;color:#8fa5bf;white-space:nowrap}
+.status-strip{grid-template-columns:minmax(0,2.7fr) minmax(190px,.75fr) minmax(190px,.75fr);gap:12px}
+.status-tile{min-height:106px}.status-tile h3{font-size:13px}.status-tile strong{font-size:15px}.status-tile:first-child strong{font-size:12px}.status-bar{height:21px}
+.scan-layout{grid-template-columns:minmax(0,1.7fr) minmax(265px,.73fr) minmax(310px,1.2fr);gap:12px}
+.scan-primary,.scan-controls,.dashboard-map{min-height:350px;padding:15px}
+.scan-primary textarea{height:143px!important}.scan-primary .buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
+.scan-controls .buttons{margin-top:auto}.scan-controls #estado{margin-top:12px}.scan-controls .progress,.scan-controls .rowinfo{display:none}
+.progress-header{display:flex;justify-content:space-between;margin:9px 0 8px;font-size:17px}.progress-track{height:13px;background:#243c59;border-radius:20px;overflow:hidden;margin-bottom:13px}.progress-track>div{width:0;height:100%;background:linear-gradient(90deg,#2b8dff,#32d38a);transition:width .3s}
+.progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 14px}.progress-stats>div{padding:8px 6px;border-right:1px solid #21344d;border-bottom:1px solid #21344d;color:#9bb0c9;font-size:10px}.progress-stats strong{display:block;color:#edf4ff;font-size:18px;margin-top:6px}.progress-stats strong.green{color:#22c55e}.progress-stats strong.red{color:#ef4444}.progress-stats strong.orange{color:#f59e0b}
+.scan-controls #scanMeta{min-height:60px;margin-bottom:10px;font-size:11px;background:#132a46;color:#b5d7ff;line-height:1.6}
+.dashboard-map iframe{height:285px;min-height:285px}.dashboard-map p{display:none}
+.dashboard-bottom{grid-template-columns:1fr 1fr}.bottom-table{min-width:550px}
+#btnTopFallas{right:20px;bottom:18px;padding:10px 14px;font-size:12px;z-index:8000;opacity:.93}#popupFallas{z-index:8001}
+@media(max-width:1540px){header{gap:10px;padding:10px 15px}.brand{flex-basis:285px;min-width:200px}.brand h1{font-size:14px}.main-nav{min-width:360px;flex-basis:390px}.main-nav a{font-size:11px;padding:12px 8px}.header-right{gap:8px}.header-right>#hora{font-size:20px}.header-right>#ultimoEscaneo{max-width:145px}.usuario-sesion{min-width:125px}.scan-layout{grid-template-columns:minmax(0,1.55fr) minmax(255px,.78fr) minmax(300px,1.05fr)}.kpi-bottom{padding-left:0}}
+@media(max-width:1180px){header{flex-wrap:wrap!important}.brand{flex:1 1 250px}.main-nav{flex:2 1 460px}.header-right{flex:1 1 100%;justify-content:flex-end}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards .panel-conectados{grid-column:1/-1;grid-row:auto}.scan-layout{grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}.dashboard-map{grid-column:1/-1}.dashboard-map iframe{height:340px;min-height:340px}}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .panel-conectados{grid-column:1/-1}.scan-layout{grid-template-columns:1fr}.dashboard-map{grid-column:auto}.dashboard-bottom{grid-template-columns:1fr}.status-strip{grid-template-columns:1fr}.status-strip .status-tile:first-child{grid-column:auto}.main-nav{min-width:0;width:100%;order:3;flex:1 1 100%;overflow:auto}.header-right{justify-content:space-between}}
+@media(max-width:510px){.cards{grid-template-columns:1fr 1fr}.kpi-trend{min-width:0}.sparkline{width:60px}.kpi-icon{width:38px;height:38px;flex-basis:38px}.card .num{font-size:30px}.scan-primary .buttons{grid-template-columns:1fr 1fr}.header-right>#ultimoEscaneo{display:none}}
+
     </style>
   </head>
 
@@ -1098,6 +1219,10 @@
         </div>
       </div>
 
+      <nav class="main-nav" aria-label="Navegación">
+        <a href="/" class="active">⌂ Monitoreo</a><a href="/mapa">◫ Mapa</a>
+        <a href="/historial-acciones">◷ Historial de acciones</a><a href="/usuarios.html">♟ Usuarios</a>
+      </nav>
       <div class="header-right">
         <div id="hora"></div>
 
@@ -1112,6 +1237,29 @@
             Cerrar sesión
           </button>
         </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-title"><h2>Centro de monitoreo <span class="live-tag">● SISTEMA OPERATIVO</span></h2><p>Estado de red y análisis del parque de cámaras · Municipalidad de Florencio Varela</p></div>
+      <!-- KPIS -->
+      <div class="cards">
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-icon kpi-icon-0">◉</span><div class="kpi-copy"><div class="title">Cámaras online</div><span class="kpi-subtitle" id="kpiSub0">Sin medición actual</span></div></div>
+          <div class="kpi-bottom"><div class="num green" id="online">0</div><div class="kpi-trend"><svg class="sparkline" id="spark0" viewBox="0 0 84 30" aria-label="Evolución histórica" role="img"></svg><span class="kpi-percent" id="kpiPorc0">—</span><span class="kpi-delta" id="kpiDelta0">Sin comparación</span></div></div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-icon kpi-icon-1">⚠</span><div class="kpi-copy"><div class="title">Sin respuesta</div><span class="kpi-subtitle" id="kpiSub1">Sin medición actual</span></div></div>
+          <div class="kpi-bottom"><div class="num red" id="sinRespuesta">0</div><div class="kpi-trend"><svg class="sparkline" id="spark1" viewBox="0 0 84 30" aria-label="Evolución histórica" role="img"></svg><span class="kpi-percent" id="kpiPorc1">—</span><span class="kpi-delta" id="kpiDelta1">Sin comparación</span></div></div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-icon kpi-icon-2">▤</span><div class="kpi-copy"><div class="title">IP vacía</div><span class="kpi-subtitle" id="kpiSub2">Sin medición actual</span></div></div>
+          <div class="kpi-bottom"><div class="num white" id="ipVacia">0</div><div class="kpi-trend"><svg class="sparkline" id="spark2" viewBox="0 0 84 30" aria-label="Evolución histórica" role="img"></svg><span class="kpi-percent" id="kpiPorc2">—</span><span class="kpi-delta" id="kpiDelta2">Sin comparación</span></div></div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-icon kpi-icon-3">⌕</span><div class="kpi-copy"><div class="title">No encontrada</div><span class="kpi-subtitle" id="kpiSub3">Sin medición actual</span></div></div>
+          <div class="kpi-bottom"><div class="num orange" id="noEncontrada">0</div><div class="kpi-trend"><svg class="sparkline" id="spark3" viewBox="0 0 84 30" aria-label="Evolución histórica" role="img"></svg><span class="kpi-percent" id="kpiPorc3">—</span><span class="kpi-delta" id="kpiDelta3">Sin comparación</span></div></div>
+        </div>
         <div class="panel-conectados">
   <div class="conectados-titulo">
     <span>🟢 Usuarios conectados</span>
@@ -1122,32 +1270,17 @@
     Cargando...
   </div>
 </div>
-      </div>
-    </header>
 
-    <div class="container">
-      <!-- KPIS -->
-      <div class="cards">
-        <div class="card">
-          <div class="title">Online</div>
-          <div class="num green" id="online">0</div>
-        </div>
-        <div class="card">
-          <div class="title">Caídas</div>
-          <div class="num red" id="sinRespuesta">0</div>
-        </div>
-        <div class="card">
-          <div class="title">IP Vacía</div>
-          <div class="num white" id="ipVacia">0</div>
-        </div>
-        <div class="card">
-          <div class="title">No encontrada</div>
-          <div class="num orange" id="noEncontrada">0</div>
-        </div>
       </div>
 
+      <section class="status-strip">
+        <div class="status-tile"><h3>Estado general del parque</h3><strong id="estadoGeneral">Esperando resultados</strong><div id="estadoGeneralBarra" class="status-bar"></div><p id="estadoGeneralDetalle">Sin mediciones actuales</p></div>
+        <div class="status-tile"><h3>Último escaneo</h3><strong id="estadoUltimo">Sin datos</strong><p id="estadoUltimoDetalle">—</p></div>
+        <div class="status-tile"><h3>Próximo autoescaneo</h3><strong id="estadoProximo">Consultando...</strong><p id="estadoProximoDetalle">—</p></div>
+      </section>
       <!-- ESCANEO -->
-      <div class="panel">
+      <div class="panel" id="panelEscaneo">
+        <div class="scan-layout"><div class="scan-primary"><h3 class="panel-heading"><span class="panel-heading-icon">▤</span> Escaneo de cámaras</h3><p class="scan-caption">Pegá el texto del reporte o analizá todas las cámaras del sistema</p>
         <textarea id="texto" placeholder="Pegá cámaras acá..."></textarea>
 
         <div class="buttons">
@@ -1171,6 +1304,15 @@
           >
           <a href="/usuarios.html" class="btn-link btn-purple"> 👥 Usuarios </a>
         </div>
+        </div><div class="scan-controls"><h3 class="panel-heading"><span class="panel-heading-icon">⚙</span> Progreso del análisis</h3>
+          <div class="progress-header"><strong id="progresoCabecera">0 / 0</strong><strong id="progresoCabeceraPorcentaje">0%</strong></div>
+          <div class="progress-track"><div id="progresoTrackFill"></div></div>
+          <div class="progress-stats"><div>Procesadas<strong id="statProcesadas">0</strong></div><div>Online<strong class="green" id="statOnline">0</strong></div><div>Sin respuesta<strong class="red" id="statCaidas">0</strong></div><div>IP vacía<strong id="statIP">0</strong></div><div>No encontrada<strong class="orange" id="statNoEncontrada">0</strong></div></div>
+          <div id="scanMeta">Consultando estado...</div>
+          <div class="buttons">
+            <button id="btnAutoPrincipal" class="btn-amber" onclick="toggleAutoPrincipal()" disabled>Pausar autoescaneo</button>
+            <button id="btnCancelarPrincipal" class="btn-danger" onclick="cancelarPrincipal()" disabled>Cancelar análisis</button>
+          </div>
         <div
           id="estadoEscaneo"
           style="
@@ -1220,11 +1362,18 @@
         <div class="rowinfo">
           <span id="contador">0 / 0</span>
           <span id="porcentaje">0%</span>
+        </div></div>
+        <aside class="dashboard-map"><div class="map-header"><h3 class="panel-heading"><span class="panel-heading-icon">◫</span> Mapa de cámaras</h3><a href="/mapa" target="_blank" rel="noopener">Abrir mapa completo ↗</a></div><iframe title="Mapa de cámaras en vivo" src="/mapa" loading="lazy"></iframe><p>Vista real del mapa existente. Los controles completos permanecen disponibles en la sección Mapa.</p></aside>
         </div>
       </div>
 
+      <section class="dashboard-bottom" aria-label="Resumen del historial">
+        <div class="dashboard-bottom-card"><div class="dashboard-bottom-head"><h3>⚠ Últimas cámaras con problemas</h3><a href="#historialCompleto">Ver historial completo ↓</a></div><p>Ordenadas por jornadas con falla dentro del período y filtros seleccionados.</p><div class="bottom-table-scroll"><table class="bottom-table"><thead><tr><th>Cámara</th><th>Proveedor</th><th>Ubicación</th><th>Días con falla</th><th>Disponibilidad</th></tr></thead><tbody id="dashboardTopFallas"><tr><td colspan="5">Cargando historial...</td></tr></tbody></table></div></div>
+        <div class="dashboard-bottom-card"><div class="dashboard-bottom-head"><h3>◷ Historial de escaneos y evolución</h3><a href="#historialCompleto">Ver filtros ↓</a></div><p>Últimas jornadas con registros del período seleccionado.</p><div class="bottom-table-scroll"><table class="bottom-table"><thead><tr><th>Fecha</th><th>Online</th><th>Con falla</th><th>Sin dato</th><th>Disponibilidad</th></tr></thead><tbody id="dashboardEvolucion"><tr><td colspan="5">Cargando historial...</td></tr></tbody></table></div></div>
+      </section>
+
       <!-- HISTORIAL -->
-      <div class="panel">
+      <div class="panel" id="historialCompleto"><h2 class="historial-heading">Historial completo y análisis por filtros</h2>
         <div class="filters">
           <input
             id="filtroCamara"
@@ -1316,6 +1465,19 @@
           </select>
         </div>
 
+        <section id="analiticaHistorial">
+          <h3>📊 Estadísticas del historial filtrado</h3>
+          <p class="analitica-nota">Estas estadísticas se recalculan al cambiar proveedor, ubicación, conexión, IP, estado o período. Los días sin medición no se consideran fallas.</p>
+          <div class="analitica-grid">
+            <div class="analitica-kpi"><small>Cámaras filtradas</small><strong id="anTotal">—</strong></div>
+            <div class="analitica-kpi"><small>Disponibilidad ponderada</small><strong id="anDisp">—</strong></div>
+            <div class="analitica-kpi"><small>Cámaras con fallas en el período</small><strong id="anFallas">—</strong></div>
+            <div class="analitica-kpi"><small>Sin mediciones en el período</small><strong id="anSinDatos">—</strong></div>
+          </div>
+          <h3 style="font-size:15px;margin-bottom:10px">Comparativa por proveedor</h3>
+          <div class="analitica-table-wrap"><table class="analitica-table"><thead><tr><th>Proveedor</th><th>Cámaras</th><th>Días online</th><th>Días con falla</th><th>Disponibilidad</th></tr></thead><tbody id="anProveedores"></tbody></table></div>
+          <p id="anNota" class="analitica-nota"></p>
+        </section>
         <div id="kpiProveedor"></div>
 
         <!-- SITUACIONES ESPECIALES -->
@@ -2254,6 +2416,7 @@ function obtenerBadgeSituacion(nombre) {
           });
         });
 
+        actualizarAnalitica(filas);
         let html = `
           <table>
             <tr>
@@ -2999,6 +3162,129 @@ function actualizarContadoresSituaciones() {
 
       actualizarKpiProveedoresActual();
       cargarUltimoEscaneo();
+
+// Controles sincronizados con los del mapa mediante las mismas rutas del servidor.
+let progresoPanelActual = null;
+async function refrescarDashboard(){
+ try {
+  const r=await fetch('/progreso',{cache:'no-store'}); if(!r.ok)return;
+  const p=await r.json(); progresoPanelActual=p;
+  const vals=[Number(p.online)||0,Number(p.sinRespuesta)||0,Number(p.ipVacia)||0,Number(p.noEncontrada)||0];
+  const suma=vals.reduce((a,b)=>a+b,0), base=Math.max(Number(p.total)||0,suma);
+  vals.forEach((n,i)=>{
+    const porcentaje=document.getElementById('kpiPorc'+i);
+    const sub=document.getElementById('kpiSub'+i);
+    if(porcentaje)porcentaje.textContent=base?(100*n/base).toFixed(1)+'% del total':'—';
+    if(sub)sub.textContent=base?'Estado del análisis':'Sin medición actual';
+  });
+  document.getElementById('estadoGeneral').textContent=base?`${suma} clasificadas / ${base} previstas`:'Sin escaneo registrado';
+  const barra=document.getElementById('estadoGeneralBarra');barra.replaceChildren();
+  ['#22c55e','#ef4444','#cbd5e1','#f59e0b'].forEach((color,i)=>{const e=document.createElement('div');e.style.background=color;e.style.width=(base?100*vals[i]/base:0)+'%';barra.appendChild(e)});
+  document.getElementById('estadoGeneralDetalle').textContent=`Online ${vals[0]} · Caídas ${vals[1]} · IP vacía ${vals[2]} · No encontrada ${vals[3]}`;
+  document.getElementById('estadoUltimo').textContent=p.horaFin?new Date(p.horaFin).toLocaleString('es-AR'):(localStorage.getItem('ultimoEscaneoSistema')||'Sin datos');
+  document.getElementById('estadoUltimoDetalle').textContent=p.tipoEscaneo?`${p.tipoEscaneo} · ${p.estadoEscaneo||''}`:'Aún no se registró un análisis';
+  document.getElementById('estadoProximo').textContent=!p.autoescaneoHabilitado?'Pausado':p.proximoAutoescaneo?new Date(p.proximoAutoescaneo).toLocaleString('es-AR'):p.escaneoEnCurso?'Al terminar el análisis':'Pendiente';
+  document.getElementById('estadoProximoDetalle').textContent=p.autoescaneoHabilitado?'Autoescaneo habilitado':'Autoescaneo pausado';
+  document.getElementById('scanMeta').textContent=`Estado: ${p.estadoEscaneo||'En espera'} · Procesadas: ${p.procesadas||0}/${p.total||0} · Autoescaneo: ${p.autoescaneoHabilitado?'Activo':'Pausado'}`;
+  // Mantener los contadores del progreso visibles sin depender de que haya un escaneo en curso.
+  const total=Number(p.total)||0, procesadas=Number(p.procesadas)||0;
+  const pct=total?Math.min(100,Math.round(100*procesadas/total)):0;
+  document.getElementById('progresoCabecera').textContent=`${procesadas} / ${total}`;
+  document.getElementById('progresoCabeceraPorcentaje').textContent=pct+'%';
+  document.getElementById('progresoTrackFill').style.width=pct+'%';
+  ['statProcesadas','statOnline','statCaidas','statIP','statNoEncontrada'].forEach((id,i)=>{
+    document.getElementById(id).textContent=[procesadas,...vals][i].toLocaleString('es-AR');
+  });
+  // Cuando el servidor aún no inició un nuevo escaneo, no sobreescribir la última medición.
+  if(total>0){
+    ['online','sinRespuesta','ipVacia','noEncontrada'].forEach((id,i)=>document.getElementById(id).textContent=vals[i]);
+  }
+  const btn=document.getElementById('btnAutoPrincipal');btn.disabled=false;btn.textContent=p.autoescaneoHabilitado?'⏸ Pausar autoescaneo':'▶ Reanudar autoescaneo';btn.className=p.autoescaneoHabilitado?'btn-amber':'btn-green';
+  const cancel=document.getElementById('btnCancelarPrincipal');cancel.disabled=!p.escaneoEnCurso||!!p.cancelarSolicitado;cancel.textContent=p.cancelarSolicitado?'Cancelación solicitada':'■ Cancelar análisis';
+ }catch(e){console.warn('Dashboard: sin conexión al servidor',e)}
+}
+async function toggleAutoPrincipal(){
+ if(!progresoPanelActual)return;
+ const pausar=!!progresoPanelActual.autoescaneoHabilitado;
+ if(pausar&&!confirm('¿Pausar los próximos autoescaneos? No detiene el escaneo actual.'))return;
+ document.getElementById('btnAutoPrincipal').disabled=true;
+ try{const r=await fetch('/autoescaneo/'+(pausar?'pausar':'reanudar'),{method:'POST'});const d=await r.json();if(!r.ok)throw Error(d.mensaje||'No se pudo cambiar el estado')}catch(e){alert(e.message)}finally{await refrescarDashboard()}
+}
+async function cancelarPrincipal(){
+ if(!progresoPanelActual?.escaneoEnCurso||!confirm('¿Cancelar el análisis que está en curso?'))return;
+ document.getElementById('btnCancelarPrincipal').disabled=true;
+ try{const r=await fetch('/cancelar-escaneo',{method:'POST'});const d=await r.json();if(!r.ok)throw Error(d.mensaje||'No se pudo cancelar')}catch(e){alert(e.message)}finally{await refrescarDashboard()}
+}
+refrescarDashboard();setInterval(refrescarDashboard,5000);
+// Estadísticas basadas en la misma lista filtrada de la tabla histórica.
+function actualizarAnalitica(filas){
+ const online=filas.reduce((n,c)=>n+(Number(c.diasOnline)||0),0);
+ const fallas=filas.reduce((n,c)=>n+(Number(c.diasCaida)||0)+(Number(c.diasInestable)||0),0);
+ const medidos=online+fallas;
+ document.getElementById('anTotal').textContent=filas.length;
+ document.getElementById('anDisp').textContent=medidos?(100*online/medidos).toFixed(1)+'%':'—';
+ document.getElementById('anFallas').textContent=filas.filter(c=>Number(c.diasCaida)+Number(c.diasInestable)>0).length;
+ document.getElementById('anSinDatos').textContent=filas.filter(c=>!Number(c.diasConRegistro)).length;
+ const grupos=new Map();
+ for(const c of filas){const nombre=c.info?.proveedor||'Sin proveedor';if(!grupos.has(nombre))grupos.set(nombre,{total:0,online:0,fallas:0});const g=grupos.get(nombre);g.total++;g.online+=Number(c.diasOnline)||0;g.fallas+=(Number(c.diasCaida)||0)+(Number(c.diasInestable)||0)}
+
+ // Resumen de fallas, utilizando exactamente las cámaras ya filtradas.
+ const top=document.getElementById('dashboardTopFallas');top.replaceChildren();
+ const ranking=[...filas].filter(c=>(Number(c.diasCaida)||0)+(Number(c.diasInestable)||0)>0)
+   .sort((a,b)=>((Number(b.diasCaida)||0)+(Number(b.diasInestable)||0))-((Number(a.diasCaida)||0)+(Number(a.diasInestable)||0))).slice(0,6);
+ const ponerFila=(tbody,vals)=>{const tr=document.createElement('tr');vals.forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td)});tbody.appendChild(tr)};
+ if(!ranking.length)ponerFila(top,['Sin fallas registradas para los filtros actuales','','','','']);
+ ranking.forEach(c=>ponerFila(top,[c.nombre,c.info?.proveedor||'—',c.info?.ubicacion||'—',(Number(c.diasCaida)||0)+(Number(c.diasInestable)||0),c.disponibilidad+'%']));
+ // Evolución diaria: los días sin registro quedan fuera del denominador.
+ const evolucion=document.getElementById('dashboardEvolucion');evolucion.replaceChildren();
+ const fechasHist=Array.isArray(datosHistorialActual?.fechas)?datosHistorialActual.fechas:[];
+ const fechasSeleccionadas=obtenerFechasPeriodo(fechasHist,filtroDias).slice(-6).reverse();
+ if(!fechasSeleccionadas.length)ponerFila(evolucion,['Sin jornadas registradas','','','','']);
+ fechasSeleccionadas.forEach(fecha=>{
+   let ok=0,bad=0,missing=0;
+   filas.forEach(c=>{const estado=String(c.estados?.[fecha]||'').toUpperCase();
+     if(!estado)missing++;
+     else if(estado.includes('ONLINE'))ok++;
+     else if(estado==='SIN RESPUESTA'||estado==='ERROR'||estado==='INESTABLE')bad++;
+     else missing++;
+   });
+   const med=ok+bad;
+   ponerFila(evolucion,[fecha,ok,bad,missing,med?(100*ok/med).toFixed(1)+'%':'—']);
+ });
+ // Minigráficos: conteo real por día de las cámaras incluidas en los filtros.
+ const fechasGraf=obtenerFechasPeriodo(fechasHist,filtroDias).slice(-12);
+ const series=[[],[],[],[]];
+ fechasGraf.forEach(fecha=>{
+   const n=[0,0,0,0];
+   filas.forEach(c=>{
+     const e=String(c.estados?.[fecha]||'').toUpperCase().trim();
+     if(e==='ONLINE')n[0]++;
+     else if(e==='SIN RESPUESTA'||e==='ERROR'||e==='INESTABLE')n[1]++;
+     else if(e==='IP VACIA'||e==='IP VACÍA')n[2]++;
+     else if(e==='NO ENCONTRADA')n[3]++;
+   });
+   n.forEach((v,i)=>series[i].push(v));
+ });
+ const colores=['#22c55e','#ef4444','#60a5fa','#f59e0b'];
+ series.forEach((valores,i)=>{
+   const svg=document.getElementById('spark'+i);
+   svg.replaceChildren();
+   if(valores.length<2){document.getElementById('kpiDelta'+i).textContent='Sin comparación';return;}
+   const max=Math.max(...valores),min=Math.min(...valores),rango=Math.max(1,max-min);
+   const pts=valores.map((v,j)=>`${(j*82/(valores.length-1)+1).toFixed(1)},${(27-(v-min)/rango*23).toFixed(1)}`).join(' ');
+   const linea=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+   linea.setAttribute('points',pts);linea.setAttribute('fill','none');linea.setAttribute('stroke',colores[i]);linea.setAttribute('stroke-width','1.8');linea.setAttribute('stroke-linejoin','round');
+   svg.appendChild(linea);
+   const dif=valores.at(-1)-valores.at(-2);
+   const delta=document.getElementById('kpiDelta'+i);
+   delta.textContent=(dif>0?'+':'')+dif+' vs. día anterior';
+   delta.style.color=dif===0?'#91a6bf':(i===0?(dif>0?'#4ade80':'#fb7185'):(dif<0?'#4ade80':'#fb7185'));
+ });
+ const cuerpo=document.getElementById('anProveedores');cuerpo.replaceChildren();
+ [...grupos].sort((a,b)=>a[0].localeCompare(b[0],'es')).forEach(([nombre,g])=>{const tr=document.createElement('tr');const vals=[nombre,g.total,g.online,g.fallas,g.online+g.fallas?(100*g.online/(g.online+g.fallas)).toFixed(1)+'%':'—'];vals.forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td)});cuerpo.appendChild(tr)});
+ document.getElementById('anNota').textContent=filas.length?`Base: ${medidos} días-cámara con medición. La disponibilidad es ponderada por cantidad de mediciones.`:'No hay cámaras que coincidan con los filtros.';
+}
+
     </script>
   </body>
 </html>

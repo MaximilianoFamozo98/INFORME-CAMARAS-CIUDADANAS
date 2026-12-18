@@ -1604,8 +1604,8 @@ header{display:flex!important;flex-wrap:nowrap!important;gap:clamp(12px,1.3vw,22
           <button class="btn-gray" onclick="copiarInformeCaidas()">
             📋 Copiar informe
           </button>
-          <button class="btn-green" onclick="descargarInformeCaidasCSV()">
-            📥 Descargar para Excel
+          <button class="btn-green" onclick="descargarInformeCaidasExcel()">
+            📥 Descargar Excel (.xlsx)
           </button>
         </div>
 
@@ -2780,6 +2780,7 @@ function obtenerBadgeSituacion(nombre) {
       async function abrirInformeCaidas() {
         const modal = document.getElementById("modalInformeCaidas");
         modal.classList.add("abierto");
+        datosInformeCaidas = [];
         document.getElementById("tablaInformeCaidas").innerHTML =
           '<div style="padding:24px;color:#94a3b8">Cargando estados actuales e historial...</div>';
 
@@ -2789,6 +2790,7 @@ function obtenerBadgeSituacion(nombre) {
             fetch("/estado-actual", { cache: "no-store" }),
           ]);
 
+          if (!resHistorial.ok || !resActual.ok) throw new Error("No se pudo cargar el informe");
           const historial = await resHistorial.json();
           const actualRaw = await resActual.json();
           const actuales = normalizarEstadoActualRespuesta(actualRaw);
@@ -2821,6 +2823,8 @@ function obtenerBadgeSituacion(nombre) {
                 ubicacion:
                   cam.UBICACION || cam.ubicacion || infoHist.ubicacion || "-",
                 ip: cam.IP || cam.ip || infoHist.ip || "-",
+                conexion: cam.CONEXION || cam.conexion || infoHist.conexion || "",
+                latencia: cam.LATENCIA ?? cam.latencia ?? "",
                 desde: caida.desde,
                 dias: caida.dias,
                 diasConfirmados: caida.diasConfirmados,
@@ -2965,45 +2969,27 @@ function obtenerBadgeSituacion(nombre) {
         }
       }
 
-      function descargarInformeCaidasCSV() {
+      async function descargarInformeCaidasExcel() {
         const filas = obtenerInformeFiltrado();
-        const escaparCSV = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
-        const lineas = [
-          [
-            "CAMARA",
-            "UBICACION",
-            "PROVEEDOR",
-            "ESTADO",
-            "PRIMERA CAIDA REGISTRADA",
-            "DIAS TRANSCURRIDOS",
-            "DIAS CONFIRMADOS CON FALLA",
-            "DIAS SIN MEDICION",
-            "ULTIMO ONLINE REGISTRADO",
-            "IP",
-          ],
-          ...filas.map((cam) => [
-            cam.nombre,
-            cam.ubicacion,
-            cam.proveedor,
-            cam.estado,
-            cam.desde,
-            cam.dias,
-            cam.diasConfirmados,
-            cam.sinRegistro,
-            cam.ultimoOnline,
-            cam.ip,
-          ]),
-        ];
-        const csv =
-          "\uFEFF" +
-          lineas.map((fila) => fila.map(escaparCSV).join(";")).join("\r\n");
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `informe_camaras_caidas_${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
+        if (!filas.length) return alert("No hay cámaras para exportar.");
+        const boton = document.querySelector('[onclick="descargarInformeCaidasExcel()"]');
+        if (boton) boton.disabled = true;
+        try {
+          const res = await fetch("/api/informe-caidas/excel", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({filas})
+          });
+          if (!res.ok || !res.headers.get("content-type")?.includes("spreadsheetml")) throw new Error("No se pudo generar el Excel");
+          const url = URL.createObjectURL(await res.blob());
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `informe_camaras_caidas_${new Date().toLocaleDateString("sv-SE")}.xlsx`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+          console.error(error);
+          alert("No se pudo descargar el Excel. Verificá la sesión y el servidor.");
+        } finally { if (boton) boton.disabled = false; }
       }
 
       function cerrarInformeCaidas() {

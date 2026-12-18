@@ -54,6 +54,7 @@ let proximoAutoescaneo = null;
 let timerAutoescaneo = null;
 let ultimaAccion = null;
 
+app.use("/api/informe-caidas/excel", express.json({ limit: "5mb" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -1971,6 +1972,40 @@ app.post("/iniciar-analisis-todas", (req, res) => {
 // =============================
 // HISTORIAL
 // =============================
+// Exportar las filas filtradas del informe, sin ejecutar otro escaneo.
+app.post("/api/informe-caidas/excel", async (req, res) => {
+  try {
+    const filas = req.body.filas;
+    if (!Array.isArray(filas) || !filas.length || filas.length > 10000 || filas.some(f => !f || typeof f.nombre !== "string")) {
+      return res.status(400).json({ mensaje: "Informe vacío o inválido" });
+    }
+    const ExcelJS = require("exceljs");
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet("Camaras caidas");
+    const columnas = [
+      ["DENOMINACION", "nombre", 24], ["PROVEEDOR", "proveedor", 24],
+      ["UBICACION", "ubicacion", 48], ["CONEXION", "conexion", 24],
+      ["IP", "ip", 20], ["ESTADO", "estado", 24],
+      ["PRIMERA CAIDA REGISTRADA", "desde", 29]
+    ];
+    ws.columns = columnas.map(([header,key,width]) => ({header,key,width}));
+    for (const f of [...filas].sort((a,b) => String(a.proveedor || "").localeCompare(String(b.proveedor || ""), "es") || Number(b.dias)-Number(a.dias))) {
+      const row = ws.addRow(columnas.map(([,key]) => typeof f[key] === "number" ? f[key] : String(f[key] ?? "")));
+      row.getCell(6).font = {color:{argb:"FFB91C1C"},bold:true};
+    }
+    ws.getRow(1).eachCell(c => {c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF17365D"}};});
+    ws.views = [{state:"frozen",ySplit:1}];
+    ws.autoFilter = {from:{row:1,column:1},to:{row:ws.rowCount,column:columnas.length}};
+    const buffer = await wb.xlsx.writeBuffer();
+    res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    res.setHeader("Content-Disposition", `attachment; filename="informe_camaras_caidas_${obtenerFechaLocal()}.xlsx"`);
+    res.send(Buffer.from(buffer));
+  } catch (error) {
+    console.error("Error exportando informe:", error);
+    res.status(500).json({mensaje:"No se pudo generar el Excel"});
+  }
+});
+
 app.get("/historial", async (req, res) => {
   try {
     const rows = db
